@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jarvis AI — Your Executive Assistant, Available 24/7</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --slate-950: #020617;
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+            --slate-700: #334155;
+            --slate-400: #94a3b8;
+            --slate-300: #cbd5e1;
+            --slate-100: #f1f5f9;
+            --cyan-500: #06b6d4;
+            --cyan-400: #22d3ee;
+            --emerald-500: #10b981;
+            --violet-500: #8b5cf6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--slate-950);
+            color: var(--slate-100);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        /* Navigation */
+        nav {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--slate-800);
+        }
+        
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--cyan-500), #3b82f6);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: var(--slate-400);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--slate-100);
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--cyan-500), #3b82f6);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3);
+        }
+        
+        .btn-secondary {
+            background: var(--slate-800);
+            color: var(--slate-100);
+            border: 1px solid var(--slate-700);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--slate-700);
+        }
+        
+        .btn-large {
+            padding: 16px 32px;
+            font-size: 1.1rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 100px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 100px;
+            font-size: 0.85rem;
+            color: var(--cyan-400);
+            margin-bottom: 32px;
+        }
+        
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--emerald-500);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, white, var(--slate-300));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.35rem;
+            color: var(--slate-400);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 60px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--cyan-400);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--slate-400);
+        }
+        
+        /* Problem Section */
+        .problem {
+            padding: 100px 0;
+            background: var(--slate-900);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        
+        .section-header p {
+            color: var(--slate-400);
+            font-size: 1.1rem;
+        }
+        
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        
+        .problem-card {
+            background: var(--slate-800);
+            border: 1px solid var(--slate-700);
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+        }
+        
+        .problem-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(239, 68, 68, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.75rem;
+        }
+        
+        .problem-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+        
+        .problem-card p {
+            color: var(--slate-400);
+            font-size: 0.95rem;
+        }
+        
+        /* Solution Section */
+        .solution {
+            padding: 100px 0;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        
+        .feature {
+            display: flex;
+            gap: 20px;
+            padding: 28px;
+            background: var(--slate-900);
+            border: 1px solid var(--slate-800);
+            border-radius: 16px;
+        }
+        
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--cyan-500), #3b82f6);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.25rem;
+        }
+        
+        .feature h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+        
+        .feature p {
+            color: var(--slate-400);
+            font-size: 0.95rem;
+        }
+        
+        /* Pricing Section */
+        .pricing {
+            padding: 100px 0;
+            background: var(--slate-900);
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .pricing-card {
+            background: var(--slate-800);
+            border: 1px solid var(--slate-700);
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+        }
+        
+        .pricing-card.featured {
+            border-color: var(--cyan-500);
+            background: linear-gradient(135deg, var(--slate-800), rgba(6, 182, 212, 0.05));
+        }
+        
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            right: 24px;
+            background: var(--cyan-500);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .pricing-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .pricing-desc {
+            color: var(--slate-400);
+            margin-bottom: 24px;
+        }
+        
+        .pricing-price {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        
+        .pricing-price span {
+            font-size: 1rem;
+            color: var(--slate-400);
+            font-weight: 500;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin: 32px 0;
+        }
+        
+        .pricing-features li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            color: var(--slate-300);
+        }
+        
+        .pricing-features li::before {
+            content: '✓';
+            width: 20px;
+            height: 20px;
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--emerald-500);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            flex-shrink: 0;
+        }
+        
+        .pricing-card .btn {
+            width: 100%;
+            justify-content: center;
+        }
+        
+        /* Social Proof */
+        .social-proof {
+            padding: 100px 0;
+        }
+        
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        
+        .testimonial {
+            background: var(--slate-900);
+            border: 1px solid var(--slate-800);
+            border-radius: 16px;
+            padding: 32px;
+        }
+        
+        .stars {
+            color: #fbbf24;
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+        }
+        
+        .testimonial p {
+            color: var(--slate-300);
+            font-size: 1rem;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .author-avatar {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--violet-500), #ec4899);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        
+        .author-info h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+        
+        .author-info p {
+            font-size: 0.85rem;
+            color: var(--slate-400);
+            margin: 0;
+        }
+        
+        /* FAQ */
+        .faq {
+            padding: 100px 0;
+            background: var(--slate-900);
+        }
+        
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid var(--slate-800);
+            padding: 24px 0;
+        }
+        
+        .faq-item h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .faq-item p {
+            color: var(--slate-400);
+            padding-right: 40px;
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .cta-box {
+            background: linear-gradient(135deg, var(--slate-900), rgba(6, 182, 212, 0.05));
+            border: 1px solid var(--slate-800);
+            border-radius: 24px;
+            padding: 80px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--cyan-500), transparent);
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        
+        .cta p {
+            color: var(--slate-400);
+            font-size: 1.2rem;
+            margin-bottom: 32px;
+        }
+        
+        .email-capture {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .email-input {
+            flex: 1;
+            padding: 16px 20px;
+            background: var(--slate-800);
+            border: 1px solid var(--slate-700);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .email-input:focus {
+            border-color: var(--cyan-500);
+        }
+        
+        .email-input::placeholder {
+            color: var(--slate-400);
+        }
+        
+        /* Footer */
+        footer {
+            padding: 60px 0 40px;
+            border-top: 1px solid var(--slate-800);
+            text-align: center;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+        
+        footer p {
+            color: var(--slate-400);
+            font-size: 0.9rem;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 24px;
+            }
+            
+            .problem-grid,
+            .features-grid,
+            .pricing-grid,
+            .testimonials {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .email-capture {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <div class="logo-icon">🤖</div>
+                    <span>Jarvis AI</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#features">Features</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="#" class="btn btn-primary">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="badge">
+                <span class="badge-dot"></span>
+                Now accepting new clients
+            </div>
+            <h1>Reclaim 15+ Hours Every Week</h1>
+            <p>An AI-powered executive assistant that handles your calendar, email, research, and tasks — so you can focus on what actually matters.</p>
+            <div class="hero-cta">
+                <a href="#pricing" class="btn btn-primary btn-large">See Plans →</a>
+                <a href="#demo" class="btn btn-secondary btn-large">Book a Demo</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-value">15+</div>
+                    <div class="stat-label">Hours Saved/Week</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">24/7</div>
+                    <div class="stat-label">Availability</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">&lt;1hr</div>
+                    <div class="stat-label">Setup Time</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem">
+        <div class="container">
+            <div class="section-header">
+                <h2>Your Time Is Being Stolen</h2>
+                <p>Every hour spent on admin is an hour not spent on strategy, revenue, or life.</p>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">📧</div>
+                    <h3>Inbox Overload</h3>
+                    <p>200+ emails daily. Hours lost to filtering, sorting, and responding to low-priority messages.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">📅</div>
+                    <h3>Calendar Chaos</h3>
+                    <p>Back-and-forth scheduling, timezone confusion, and meetings that should have been emails.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">⏰</div>
+                    <h3>Fragmented Focus</h3>
+                    <p>Constant context switching kills deep work. Your best ideas come when you're uninterrupted.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet Your New AI Assistant</h2>
+                <p>Jarvis handles the routine so you can focus on the exceptional.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">📧</div>
+                    <div>
+                        <h3>Email Triage & Response</h3>
+                        <p>Sorts, prioritises, and drafts responses to your inbox. Only the important stuff reaches you.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📅</div>
+                    <div>
+                        <h3>Calendar Management</h3>
+                        <p>Schedules meetings, finds optimal times, handles rescheduling, and protects your focus blocks.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🔍</div>
+                    <div>
+                        <h3>Research & Summaries</h3>
+                        <p>Deep research on companies, people, or topics. Executive summaries delivered in minutes.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">✅</div>
+                    <div>
+                        <h3>Task Delegation</h3>
+                        <p>From expense reports to travel booking — if it can be delegated, it will be done.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📝</div>
+                    <div>
+                        <h3>Document Drafting</h3>
+                        <p>Meeting notes, follow-ups, proposals, and presentations — drafted and ready for your review.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🔒</div>
+                    <div>
+                        <h3>Secure & Private</h3>
+                        <p>Your data stays yours. Local deployment option available for maximum security.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Choose Your Setup</h2>
+                <p>Cloud-hosted for flexibility, or local hardware for maximum control.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-name">Cloud VA</div>
+                    <div class="pricing-desc">For busy professionals who need reliable support.</div>
+                    <div class="pricing-price">£200-500<span>/month</span></div>
+                    <ul class="pricing-features">
+                        <li>Unlimited email & calendar management</li>
+                        <li>Research & task delegation</li>
+                        <li>Document drafting</li>
+                        <li>WhatsApp, Telegram, or Email interface</li>
+                        <li>Business hours support</li>
+                        <li>Monthly performance reports</li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary">Get Started</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">Most Popular</div>
+                    <div class="pricing-name">Local PA + Hardware</div>
+                    <div class="pricing-desc">For executives who demand maximum privacy and performance.</div>
+                    <div class="pricing-price">£500-800+<span>/month</span></div>
+                    <ul class="pricing-features">
+                        <li>Everything in Cloud VA, plus:</li>
+                        <li>Dedicated mini PC in your office/home</li>
+                        <li>Zero data leaves your network</li>
+                        <li>24/7 availability</li>
+                        <li>Priority response times</li>
+                        <li>Custom integrations</li>
+                        <li>Quarterly strategy sessions</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Book a Call</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="social-proof">
+        <div class="container">
+            <div class="section-header">
+                <h2>Trusted by Busy Leaders</h2>
+                <p>Here's what founders and executives are saying.</p>
+            </div>
+            <div class="testimonials">
+                <div class="testimonial">
+                    <div class="stars">★★★★★</div>
+                    <p>"I was skeptical about AI assistants, but Jarvis genuinely saves me 2-3 hours daily. The email triage alone is worth the cost."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SC</div>
+                        <div class="author-info">
+                            <h4>Sarah Chen</h4>
+                            <p>CEO, TechStart Inc</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">★★★★★</div>
+                    <p>"The local hardware option sold me — I get all the benefits of an AI PA without sending sensitive data to the cloud. Game changer."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MJ</div>
+                        <div class="author-info">
+                            <h4>Marcus Johnson</h4>
+                            <p>Managing Director, Growth Labs</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">★★★★★</div>
+                    <p>"Set up took 45 minutes. By day 3, I couldn't imagine working without it. My calendar has never been this organised."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">EP</div>
+                        <div class="author-info">
+                            <h4>Emma Patel</h4>
+                            <p>Founder, Venture Studio</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>Common Questions</h2>
+                <p>Everything you need to know about working with Jarvis.</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3>How does this compare to a human PA?</h3>
+                    <p>Jarvis handles 80% of typical PA tasks — scheduling, email triage, research, task delegation — at a fraction of the cost and with 24/7 availability. For the remaining 20% (complex relationship management, physical errands), we recommend a hybrid approach.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Is my data secure?</h3>
+                    <p>Absolutely. With the Cloud VA, your data is encrypted and isolated. With the Local PA option, nothing leaves your network — the AI runs on dedicated hardware in your office or home.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>How long does setup take?</h3>
+                    <p>Most clients are fully operational within 1 hour. We handle the technical setup, connect your accounts (with your permission), and train the system on your preferences.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Can I try before committing?</h3>
+                    <p>Yes — we offer a 14-day trial for the Cloud VA plan. No credit card required. For Local PA, we offer a live demo where you can test the system before the hardware is deployed.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>What if I need something custom?</h3>
+                    <p>The Local PA plan includes custom integrations and workflows. Whether it's connecting to proprietary systems or building specific automations, we can tailor the solution to your needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-box">
+                <h2>Ready to Get Your Time Back?</h2>
+                <p>Join the executives and founders who've already made the switch. Start your 14-day free trial today.</p>
+                <div class="email-capture">
+                    <input type="email" class="email-input" placeholder="Enter your email">
+                    <button class="btn btn-primary">Get Started →</button>
+                </div>
+                <p style="margin-top: 16px; font-size: 0.85rem;">No credit card required. Cancel anytime.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">
+                <div class="logo-icon" style="width: 32px; height: 32px; font-size: 1rem;">🤖</div>
+                <span>Jarvis AI</span>
+            </div>
+            <p>© 2026 Jarvis AI. Your time is valuable — spend it wisely.</p>
+        </div>
+    </footer>
+</body>
+</html>
